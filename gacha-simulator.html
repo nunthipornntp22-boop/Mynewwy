@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ Kawaii Gacha ✨</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  :root {
+    --pink: #ff87b2;
+    --light-pink: #ffc2d4;
+    --pale-pink: #fff0f5;
+    --purple: #c77dff;
+    --light-purple: #e0aaff;
+    --yellow: #ffe566;
+    --mint: #a8eddc;
+    --blue: #a0c4ff;
+    --white: #ffffff;
+    --dark: #3d2c4e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #ffe4f0 0%, #f0e4ff 50%, #e4f0ff 100%);
+    min-height: 100vh;
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* Floating stars background */
+  .stars-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    font-size: 20px;
+    animation: floatStar linear infinite;
+    opacity: 0.6;
+  }
+  @keyframes floatStar {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-50px) rotate(360deg); opacity: 0; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 30px 0 10px;
+  }
+  header h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(2px 2px 0px rgba(255,135,178,0.3));
+  }
+  header p {
+    color: #9b72cf;
+    font-size: 1.05rem;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  /* Currency bar */
+  .currency-bar {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+  }
+  .currency-pill {
+    background: white;
+    border: 2.5px solid var(--light-pink);
+    border-radius: 40px;
+    padding: 8px 20px;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 3px 10px rgba(255,135,178,0.2);
+    transition: transform 0.15s;
+  }
+  .currency-pill:hover { transform: scale(1.05); }
+  .currency-pill .icon { font-size: 1.3rem; }
+
+  /* Banner / Pull area */
+  .banner {
+    background: linear-gradient(135deg, #fce4f9, #e8d5ff, #d5e8ff);
+    border: 3px solid var(--light-purple);
+    border-radius: 24px;
+    padding: 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(199,125,255,0.2);
+    margin-bottom: 24px;
+  }
+  .banner::before {
+    content: '✨';
+    position: absolute;
+    font-size: 4rem;
+    top: -10px; left: -10px;
+    opacity: 0.15;
+  }
+  .banner::after {
+    content: '✨';
+    position: absolute;
+    font-size: 4rem;
+    bottom: -10px; right: -10px;
+    opacity: 0.15;
+  }
+  .banner h2 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .banner .subtitle {
+    font-size: 0.9rem;
+    color: #9b72cf;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  /* Gacha egg display */
+  .gacha-eggs {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .egg {
+    font-size: 3.5rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    filter: drop-shadow(0 4px 8px rgba(199,125,255,0.4));
+    animation: eggBob 2s ease-in-out infinite;
+  }
+  .egg:hover { transform: scale(1.2) rotate(10deg); }
+  .egg:nth-child(2) { animation-delay: 0.3s; }
+  .egg:nth-child(3) { animation-delay: 0.6s; }
+  @keyframes eggBob {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  /* Pull buttons */
+  .pull-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: none;
+    border-radius: 50px;
+    padding: 14px 30px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: rgba(255,255,255,0.3);
+    transform: skewX(-20deg);
+    transition: left 0.4s;
+  }
+  .btn:hover::after { left: 150%; }
+  .btn:active { transform: scale(0.95); }
+  .btn-single {
+    background: linear-gradient(135deg, var(--pink), #ff5ba7);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255,135,178,0.5);
+  }
+  .btn-single:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,135,178,0.6); }
+  .btn-ten {
+    background: linear-gradient(135deg, var(--purple), #9b4de0);
+    color: white;
+    box-shadow: 0 4px 15px rgba(199,125,255,0.5);
+  }
+  .btn-ten:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(199,125,255,0.6); }
+  .btn-cost {
+    font-size: 0.8rem;
+    font-weight: 700;
+    opacity: 0.9;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* Pity counter */
+  .pity-bar-wrap {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+  }
+  .pity-label { font-size: 0.85rem; font-weight: 700; color: #9b72cf; }
+  .pity-track {
+    width: 200px;
+    height: 10px;
+    background: #e0c8ff;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .pity-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    border-radius: 10px;
+    transition: width 0.5s ease;
+  }
+
+  /* Modal overlay */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(61, 44, 78, 0.75);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(6px);
+  }
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 30px;
+    padding: 36px 30px;
+    max-width: 700px;
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(199,125,255,0.4);
+    animation: modalPop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes modalPop {
+    0%   { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg);    opacity: 1; }
+  }
+
+  .modal-title {
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .result-card {
+    border-radius: 18px;
+    padding: 16px 10px;
+    text-align: center;
+    position: relative;
+    animation: cardReveal 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+    border: 2.5px solid transparent;
+    transition: transform 0.2s;
+  }
+  .result-card:hover { transform: scale(1.05); }
+
+  @keyframes cardReveal {
+    0%   { transform: scale(0) rotate(-10deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+  }
+
+  .rarity-n  { background: linear-gradient(135deg,#f5f5f5,#e0e0e0); border-color:#ccc; }
+  .rarity-r  { background: linear-gradient(135deg,#e8f4fd,#bde0ff); border-color:var(--blue); }
+  .rarity-sr { background: linear-gradient(135deg,#f3e8ff,#dbb6ff); border-color:var(--purple); }
+  .rarity-ssr{ background: linear-gradient(135deg,#fff8e0,#ffe566); border-color:#f5c800; box-shadow: 0 0 20px rgba(255,229,102,0.6); }
+  .rarity-sp { background: linear-gradient(135deg,#ffe4f3,#ff87b2); border-color:var(--pink); box-shadow: 0 0 25px rgba(255,135,178,0.7), 0 0 50px rgba(255,135,178,0.3); }
+
+  .result-emoji { font-size: 2.8rem; line-height: 1; margin-bottom: 6px; display: block; }
+  .result-name  { font-size: 0.8rem; font-weight: 800; color: var(--dark); }
+  .rarity-badge {
+    position: absolute;
+    top: 6px; right: 6px;
+    font-size: 0.62rem;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .badge-n   { background:#ccc; color:#555; }
+  .badge-r   { background:var(--blue); color:#1a5276; }
+  .badge-sr  { background:var(--purple); color:white; }
+  .badge-ssr { background:#f5c800; color:#7a5f00; }
+  .badge-sp  { background:var(--pink); color:white; }
+
+  /* Sparkle animation for SSR/SP */
+  .sparkle { position: relative; overflow: visible; }
+  .sparkle::before, .sparkle::after {
+    content: '✦';
+    position: absolute;
+    font-size: 1rem;
+    color: gold;
+    animation: sparkleAnim 1.5s ease-in-out infinite;
+  }
+  .sparkle::before { top: -8px; left: -4px; animation-delay: 0s; }
+  .sparkle::after  { top: -4px; right: -4px; animation-delay: 0.5s; }
+  @keyframes sparkleAnim {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50%       { opacity: 1; transform: scale(1.2); }
+  }
+
+  .modal-close {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(199,125,255,0.4);
+  }
+  .modal-close:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(199,125,255,0.5); }
+
+  /* Confetti canvas */
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 200;
+  }
+
+  /* Collection */
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin-bottom: 14px;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .coll-card {
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+    border: 2px solid transparent;
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .coll-card:hover { transform: scale(1.08); }
+  .coll-card .coll-emoji { font-size: 2rem; display: block; margin-bottom: 4px; }
+  .coll-card .coll-name  { font-size: 0.7rem; font-weight: 800; color: var(--dark); }
+  .coll-count {
+    position: absolute;
+    top: 4px; right: 4px;
+    background: var(--pink);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 10px;
+  }
+  .coll-locked { filter: grayscale(1) opacity(0.4); }
+
+  /* Rates table */
+  .rates-box {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 2px solid var(--light-pink);
+    box-shadow: 0 4px 15px rgba(255,135,178,0.1);
+  }
+  .rates-box table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .rates-box th {
+    text-align: left;
+    padding: 8px 12px;
+    background: var(--pale-pink);
+    font-weight: 800;
+    border-radius: 8px;
+  }
+  .rates-box td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #fce4f3;
+  }
+  .rates-box tr:last-child td { border-bottom: none; }
+
+  /* Stats */
+  .stats-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    flex: 1;
+    min-width: 130px;
+    background: white;
+    border: 2px solid var(--light-pink);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(255,135,178,0.1);
+  }
+  .stat-num { font-size: 1.8rem; font-weight: 900; color: var(--purple); }
+  .stat-label { font-size: 0.8rem; font-weight: 700; color: #9b72cf; }
+
+  /* Shimmer effect for new items */
+  @keyframes shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+    background-size: 400px 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--dark);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    z-index: 300;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: #9b72cf;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating stars background -->
+<div class="stars-bg" id="starsBg"></div>
+
+<!-- Confetti canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">✨ You got...</div>
+    <div class="results-grid" id="resultsGrid"></div>
+    <button class="modal-close" onclick="closeModal()">💖 Collect & Continue</button>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <h1>🌸 Kawaii Gacha 🌸</h1>
+    <p>Summon cute companions & magical items!</p>
+  </header>
+
+  <!-- Currency bar -->
+  <div class="currency-bar">
+    <div class="currency-pill">
+      <span class="icon">🌟</span>
+      <span id="starCoins">1200</span> Star Coins
+    </div>
+    <div class="currency-pill">
+      <span class="icon">💎</span>
+      <span id="gems">30</span> Gems
+    </div>
+    <div class="currency-pill">
+      <span class="icon">🔮</span>
+      <span id="totalPulls">0</span> Total Pulls
+    </div>
+  </div>
+
+  <!-- Banner -->
+  <div class="banner">
+    <h2>🌸 Spring Fantasy Banner 🌸</h2>
+    <p class="subtitle">Limited time! Increased SP rate for Sakura Princess!</p>
+
+    <div class="gacha-eggs">
+      <span class="egg" onclick="doPull(1)" title="Pull once!">🥚</span>
+      <span class="egg" onclick="doPull(1)" title="Pull once!">🥚</span>
+      <span class="egg" onclick="doPull(1)" title="Pull once!">🥚</span>
+    </div>
+
+    <div class="pull-buttons">
+      <button class="btn btn-single" onclick="doPull(1)">
+        🌸 Pull ×1
+        <span class="btn-cost">💎 1 Gem</span>
+      </button>
+      <button class="btn btn-ten" onclick="doPull(10)">
+        🔮 Pull ×10
+        <span class="btn-cost">💎 10 Gems</span>
+      </button>
+    </div>
+
+    <div class="pity-bar-wrap">
+      <span class="pity-label">SSR Pity:</span>
+      <div class="pity-track">
+        <div class="pity-fill" id="pityFill" style="width:0%"></div>
+      </div>
+      <span class="pity-label" id="pityText">0 / 90</span>
+    </div>
+  </div>
+
+  <!-- Stats row -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" id="statSSR">0</div>
+      <div class="stat-label">⭐ SSR Obtained</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statSR">0</div>
+      <div class="stat-label">💜 SR Obtained</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statSP">0</div>
+      <div class="stat-label">💖 SP Obtained</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statUnique">0</div>
+      <div class="stat-label">🗂️ Unique</div>
+    </div>
+  </div>
+
+  <!-- Drop rates -->
+  <div class="rates-box">
+    <div class="section-title">📊 Drop Rates</div>
+    <table>
+      <tr>
+        <th>Rarity</th>
+        <th>Rate</th>
+        <th>Example</th>
+      </tr>
+      <tr><td><span class="rarity-badge badge-sp"  style="position:static;display:inline-block">SP</span></td><td>0.5%</td><td>Sakura Princess ✿</td></tr>
+      <tr><td><span class="rarity-badge badge-ssr" style="position:static;display:inline-block">SSR</span></td><td>2.5%</td><td>Moon Bunny, Star Cat</td></tr>
+      <tr><td><span class="rarity-badge badge-sr"  style="position:static;display:inline-block">SR</span></td><td>12%</td><td>Rainbow Pony, Fairy Fox</td></tr>
+      <tr><td><span class="rarity-badge badge-r"   style="position:static;display:inline-block">R</span></td><td>35%</td><td>Cloud Puppy, Berry Bear</td></tr>
+      <tr><td><span class="rarity-badge badge-n"   style="position:static;display:inline-block">N</span></td><td>50%</td><td>Baby Chick, Mushroom</td></tr>
+    </table>
+    <p style="font-size:0.78rem;color:#9b72cf;margin-top:10px;font-weight:600;">✨ Guaranteed SSR/SP at 90 pulls (pity system) · Soft pity starts at 75</p>
+  </div>
+
+  <!-- Collection -->
+  <div class="section-title">🗂️ My Collection</div>
+  <div class="collection-grid" id="collectionGrid"></div>
+
+  <footer>🌸 Made with love · Kawaii Gacha Simulator · All characters are fictional 🌸</footer>
+</div>
+
+<script>
+// ═══════════════════════════════════
+//  DATA
+// ═══════════════════════════════════
+const ITEMS = {
+  sp: [
+    { id:'sp1', name:'Sakura Princess', emoji:'👸', rarity:'sp' },
+    { id:'sp2', name:'Dream Fairy',     emoji:'🧚', rarity:'sp' },
+  ],
+  ssr: [
+    { id:'ssr1', name:'Moon Bunny',    emoji:'🐰', rarity:'ssr' },
+    { id:'ssr2', name:'Star Cat',      emoji:'🐱', rarity:'ssr' },
+    { id:'ssr3', name:'Crystal Dragon',emoji:'🐉', rarity:'ssr' },
+    { id:'ssr4', name:'Aurora Wolf',   emoji:'🐺', rarity:'ssr' },
+    { id:'ssr5', name:'Celestial Fox', emoji:'🦊', rarity:'ssr' },
+  ],
+  sr: [
+    { id:'sr1', name:'Rainbow Pony',  emoji:'🦄', rarity:'sr' },
+    { id:'sr2', name:'Fairy Fox',     emoji:'🦋', rarity:'sr' },
+    { id:'sr3', name:'Magic Owl',     emoji:'🦉', rarity:'sr' },
+    { id:'sr4', name:'Flower Bear',   emoji:'🐻', rarity:'sr' },
+    { id:'sr5', name:'Candy Kitty',   emoji:'🐈', rarity:'sr' },
+    { id:'sr6', name:'Pearl Penguin', emoji:'🐧', rarity:'sr' },
+    { id:'sr7', name:'Comet Deer',    emoji:'🦌', rarity:'sr' },
+    { id:'sr8', name:'Blossom Lamb',  emoji:'🐑', rarity:'sr' },
+  ],
+  r: [
+    { id:'r1', name:'Cloud Puppy',   emoji:'🐶', rarity:'r' },
+    { id:'r2', name:'Berry Bear',    emoji:'🍓', rarity:'r' },
+    { id:'r3', name:'Starfish',      emoji:'⭐', rarity:'r' },
+    { id:'r4', name:'Pudding Cat',   emoji:'🍮', rarity:'r' },
+    { id:'r5', name:'Rainbow Fish',  emoji:'🐠', rarity:'r' },
+    { id:'r6', name:'Tulip Sprite',  emoji:'🌷', rarity:'r' },
+    { id:'r7', name:'Moon Mouse',    emoji:'🐭', rarity:'r' },
+    { id:'r8', name:'Daisy Chick',   emoji:'🐥', rarity:'r' },
+    { id:'r9', name:'Sparkle Frog',  emoji:'🐸', rarity:'r' },
+    { id:'r10',name:'Peach Hamster', emoji:'🐹', rarity:'r' },
+  ],
+  n: [
+    { id:'n1', name:'Baby Chick',    emoji:'🐤', rarity:'n' },
+    { id:'n2', name:'Mushroom',      emoji:'🍄', rarity:'n' },
+    { id:'n3', name:'Clover',        emoji:'🍀', rarity:'n' },
+    { id:'n4', name:'Lollipop',      emoji:'🍭', rarity:'n' },
+    { id:'n5', name:'Macaroon',      emoji:'🍬', rarity:'n' },
+    { id:'n6', name:'Pink Bow',      emoji:'🎀', rarity:'n' },
+    { id:'n7', name:'Heart Candy',   emoji:'🍫', rarity:'n' },
+    { id:'n8', name:'Mini Star',     emoji:'🌟', rarity:'n' },
+    { id:'n9', name:'Bubble',        emoji:'🫧', rarity:'n' },
+    { id:'n10',name:'Jellybean',     emoji:'🫐', rarity:'n' },
+  ]
+};
+
+const ALL_ITEMS = Object.values(ITEMS).flat();
+
+// ═══════════════════════════════════
+//  STATE
+// ═══════════════════════════════════
+let state = {
+  gems: 30,
+  starCoins: 1200,
+  totalPulls: 0,
+  pity: 0,
+  ssrPity: 0,
+  collection: {},   // id → count
+  stats: { ssr:0, sr:0, sp:0 }
+};
+
+// Load from localStorage
+try {
+  const saved = localStorage.getItem('kawaii_gacha');
+  if (saved) state = JSON.parse(saved);
+} catch(e) {}
+
+function save() {
+  try { localStorage.setItem('kawaii_gacha', JSON.stringify(state)); } catch(e) {}
+}
+
+// ═══════════════════════════════════
+//  GACHA LOGIC
+// ═══════════════════════════════════
+function rollOne() {
+  state.pity++;
+  state.totalPulls++;
+
+  // Pity guarantee
+  if (state.pity >= 90) {
+    state.pity = 0;
+    return pickFrom(state.ssrPity >= 10 ? [...ITEMS.sp, ...ITEMS.ssr] : ITEMS.ssr);
+  }
+
+  // Soft pity (75+): boost SSR chance
+  let r = Math.random();
+  if (state.pity >= 75) {
+    r *= (1 - (state.pity - 75) * 0.06);
+  }
+
+  if      (r < 0.005) { state.pity = 0; state.ssrPity++; return pickFrom(ITEMS.sp);  }
+  else if (r < 0.030) { state.pity = 0; return pickFrom(ITEMS.ssr); }
+  else if (r < 0.150) { return pickFrom(ITEMS.sr); }
+  else if (r < 0.500) { return pickFrom(ITEMS.r);  }
+  else                { return pickFrom(ITEMS.n);  }
+}
+
+function pickFrom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function doPull(count) {
+  const cost = count;
+  if (state.gems < cost) {
+    showToast('💎 Not enough Gems! Earn more by logging in daily~');
+    return;
+  }
+
+  state.gems -= cost;
+  // Give star coins back proportionally
+  state.starCoins += count * 15;
+
+  const results = [];
+  for (let i = 0; i < count; i++) {
+    results.push(rollOne());
+  }
+
+  // Update collection & stats
+  let gotSSR = false;
+  results.forEach(item => {
+    state.collection[item.id] = (state.collection[item.id] || 0) + 1;
+    if (item.rarity === 'ssr') { state.stats.ssr++; gotSSR = true; }
+    if (item.rarity === 'sr')  { state.stats.sr++;  }
+    if (item.rarity === 'sp')  { state.stats.sp++;  gotSSR = true; }
+  });
+
+  save();
+  updateUI();
+  showResults(results, count);
+
+  if (gotSSR) fireConfetti();
+}
+
+// ═══════════════════════════════════
+//  UI
+// ═══════════════════════════════════
+function updateUI() {
+  document.getElementById('gems').textContent        = state.gems;
+  document.getElementById('starCoins').textContent   = state.starCoins.toLocaleString();
+  document.getElementById('totalPulls').textContent  = state.totalPulls;
+  document.getElementById('statSSR').textContent     = state.stats.ssr;
+  document.getElementById('statSR').textContent      = state.stats.sr;
+  document.getElementById('statSP').textContent      = state.stats.sp;
+
+  // Unique count
+  document.getElementById('statUnique').textContent = Object.keys(state.collection).length;
+
+  // Pity bar
+  const pct = (state.pity / 90) * 100;
+  document.getElementById('pityFill').style.width = pct + '%';
+  document.getElementById('pityText').textContent = state.pity + ' / 90';
+
+  // Collection
+  renderCollection();
+}
+
+function renderCollection() {
+  const grid = document.getElementById('collectionGrid');
+  grid.innerHTML = '';
+  ALL_ITEMS.forEach(item => {
+    const count = state.collection[item.id] || 0;
+    const card = document.createElement('div');
+    card.className = 'coll-card rarity-' + item.rarity + (count === 0 ? ' coll-locked' : '');
+    card.innerHTML = `
+      <span class="coll-emoji">${item.emoji}</span>
+      <div class="coll-name">${item.name}</div>
+      ${count > 0 ? `<span class="coll-count">×${count}</span>` : ''}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ═══════════════════════════════════
+//  MODAL
+// ═══════════════════════════════════
+function showResults(items, count) {
+  const grid   = document.getElementById('resultsGrid');
+  const title  = document.getElementById('modalTitle');
+  grid.innerHTML = '';
+
+  const hasSP  = items.some(i => i.rarity === 'sp');
+  const hasSSR = items.some(i => i.rarity === 'ssr');
+  title.textContent = hasSP  ? '💖 WOW! Amazing pull!!' :
+                      hasSSR ? '⭐ Great pull!' :
+                               '✨ You got...';
+
+  items.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'result-card rarity-' + item.rarity;
+    card.style.animationDelay = (idx * 0.07) + 's';
+    if (item.rarity === 'ssr' || item.rarity === 'sp') card.classList.add('sparkle');
+    card.innerHTML = `
+      <span class="rarity-badge badge-${item.rarity}">${item.rarity.toUpperCase()}</span>
+      <span class="result-emoji">${item.emoji}</span>
+      <div class="result-name">${item.name}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+
+// Close on overlay click
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ═══════════════════════════════════
+//  CONFETTI
+// ═══════════════════════════════════
+const canvas = document.getElementById('confetti-canvas');
+const ctx    = canvas.getContext('2d');
+let confettiParticles = [];
+
+function fireConfetti() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#ff87b2','#c77dff','#ffe566','#a8eddc','#a0c4ff','#ffc2d4'];
+  for (let i = 0; i < 120; i++) {
+    confettiParticles.push({
+      x: Math.random() * canvas.width,
+      y: -10,
+      r: Math.random() * 8 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      speed: Math.random() * 3 + 2,
+      drift: (Math.random() - 0.5) * 2,
+      spin: (Math.random() - 0.5) * 0.2,
+      angle: Math.random() * Math.PI * 2,
+      shape: Math.random() > 0.5 ? 'circle' : 'rect'
+    });
+  }
+  requestAnimationFrame(animateConfetti);
+}
+
+function animateConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  confettiParticles = confettiParticles.filter(p => p.y < canvas.height + 20);
+  confettiParticles.forEach(p => {
+    p.y     += p.speed;
+    p.x     += p.drift;
+    p.angle += p.spin;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.angle);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = 0.85;
+    if (p.shape === 'circle') {
+      ctx.beginPath();
+      ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillRect(-p.r, -p.r/2, p.r*2, p.r);
+    }
+    ctx.restore();
+  });
+  if (confettiParticles.length > 0) requestAnimationFrame(animateConfetti);
+  else ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+// ═══════════════════════════════════
+//  FLOATING STARS BG
+// ═══════════════════════════════════
+function createStars() {
+  const bg   = document.getElementById('starsBg');
+  const emojis = ['⭐','✨','🌸','💫','🌟','💖','🌺','🍀'];
+  for (let i = 0; i < 20; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    star.style.left     = Math.random() * 100 + 'vw';
+    star.style.fontSize = (14 + Math.random() * 16) + 'px';
+    star.style.animationDuration = (8 + Math.random() * 12) + 's';
+    star.style.animationDelay    = (-Math.random() * 15) + 's';
+    bg.appendChild(star);
+  }
+}
+createStars();
+
+// ═══════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════
+let toastTimeout;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Daily gem bonus
+const today = new Date().toDateString();
+const lastLogin = localStorage.getItem('kawaii_last_login');
+if (lastLogin !== today) {
+  localStorage.setItem('kawaii_last_login', today);
+  state.gems += 5;
+  save();
+  setTimeout(() => showToast('🎁 Daily bonus: +5 Gems! Come back tomorrow~'), 800);
+}
+
+// ═══════════════════════════════════
+//  KEYBOARD
+// ═══════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (e.key === '1') doPull(1);
+  if (e.key === '0') doPull(10);
+  if (e.key === 'Escape') closeModal();
+});
+
+// ═══════════════════════════════════
+//  INIT
+// ═══════════════════════════════════
+updateUI();
+</script>
+</body>
+</html>
